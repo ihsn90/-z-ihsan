@@ -1,0 +1,6 @@
+{
+  "name": "KombiKlavuz",
+  "description": "Kombi bakım ve arıza teknisyenleri için 15 marka arıza kodları, çözüm adımları, servis parametre ayarları ve saha bakım rehberi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
