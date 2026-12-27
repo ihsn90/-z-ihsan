@@ -590,9 +590,27 @@ export function buildFullAppHtml(input: FullAppExportInput): string {
 export async function downloadFullAppHtml(
   input: Omit<FullAppExportInput, 'logoDataUrl'>
 ): Promise<void> {
-  // When running from the single-file HTML itself, export the live full document
+  // When running from the single-file HTML itself, export a clean unmounted copy
   if (import.meta.env.VITE_SINGLEFILE === 'true') {
-    const html = `<!doctype html>\n${document.documentElement.outerHTML}`;
+    try {
+      const currentUrl = window.location.href.split('#')[0];
+      if (/^https?:/i.test(currentUrl)) {
+        const res = await fetch(currentUrl, { cache: 'no-cache' });
+        if (res.ok) {
+          const text = await res.text();
+          if (text.includes('<div id="root"></div>')) {
+            downloadHtmlFile('kombiklavuz-oz-isitma.html', text);
+            return;
+          }
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+    const clone = document.documentElement.cloneNode(true) as HTMLElement;
+    const rootEl = clone.querySelector('#root');
+    if (rootEl) rootEl.innerHTML = '';
+    const html = `<!doctype html>\n${clone.outerHTML}`;
     downloadHtmlFile('kombiklavuz-oz-isitma.html', html);
     return;
   }

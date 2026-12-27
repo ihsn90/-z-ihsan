@@ -33,27 +33,31 @@ export default defineConfig({
     },
     {
       name: 'inline-pwa-icons-for-singlefile',
-      transformIndexHtml(html) {
-        const appleIcon = fileToDataUri(
-          path.resolve(import.meta.dirname, 'public/apple-touch-icon.png'),
-          'image/png'
-        );
-        const icon192 = fileToDataUri(
-          path.resolve(import.meta.dirname, 'public/pwa-192x192.png'),
-          'image/png'
-        );
-        const iconSvg = fileToDataUri(
-          path.resolve(import.meta.dirname, 'public/icon.svg'),
-          'image/svg+xml'
-        );
-        return html
-          .replace('href="/apple-touch-icon.png"', `href="${appleIcon}"`)
-          .replace('href="/pwa-192x192.png"', `href="${icon192}"`)
-          .replace('href="/icon.svg"', `href="${iconSvg}"`)
-          .replace(
-            '<div id="root"></div>',
-            `<div id="root"></div><noscript><div style="max-width:560px;margin:32px auto;padding:20px;border:1px solid #fed7aa;background:#fff7ed;border-radius:10px;font-family:sans-serif;color:#7c2d12;line-height:1.5"><strong>Öz Isıtma Sistemleri — KombiKlavuz</strong><br/>Tüm interaktif özellikleri (müşteri kaydı, fotoğraf, PDF, garanti, anakart ve NTC ölçümleri) kullanmak için bu dosyayı <strong>Safari</strong>, <strong>Chrome</strong> veya <strong>GitHub Pages</strong> üzerinde JavaScript açık olarak açın.</div></noscript>`
+      transformIndexHtml: {
+        order: 'post',
+        handler(html) {
+          const appleIcon = fileToDataUri(
+            path.resolve(import.meta.dirname, 'public/apple-touch-icon.png'),
+            'image/png'
           );
+          const icon192 = fileToDataUri(
+            path.resolve(import.meta.dirname, 'public/pwa-192x192.png'),
+            'image/png'
+          );
+          const iconSvg = fileToDataUri(
+            path.resolve(import.meta.dirname, 'public/icon.svg'),
+            'image/svg+xml'
+          );
+          return html
+            .replace(/href="\.?\/apple-touch-icon\.png"/g, `href="${appleIcon}"`)
+            .replace(/href="\.?\/pwa-192x192\.png"/g, `href="${icon192}"`)
+            .replace(/href="\.?\/icon\.svg"/g, `href="${iconSvg}"`)
+            .replace(/<script type="module" crossorigin>/g, '<script type="module">')
+            .replace(
+              '<div id="root"></div>',
+              `<div id="root"></div><noscript><div style="max-width:560px;margin:32px auto;padding:20px;border:1px solid #fed7aa;background:#fff7ed;border-radius:10px;font-family:sans-serif;color:#7c2d12;line-height:1.5"><strong>Öz Isıtma Sistemleri — KombiKlavuz</strong><br/>Tüm interaktif özellikleri (müşteri kaydı, fotoğraf, PDF, garanti, anakart ve NTC ölçümleri) kullanmak için bu dosyayı <strong>Safari</strong>, <strong>Chrome</strong> veya <strong>GitHub Pages</strong> üzerinde JavaScript açık olarak açın.</div></noscript>`
+            );
+        },
       },
     },
     viteSingleFile({

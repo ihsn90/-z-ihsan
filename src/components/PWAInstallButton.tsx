@@ -31,7 +31,7 @@ export function PWAInstallButton() {
   };
 
   const handleCopyUrl = async () => {
-    const shareUrl = window.location.origin + '/';
+    const shareUrl = new URL('./', window.location.href).href;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
